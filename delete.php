@@ -1,6 +1,11 @@
 <?php
+session_start();
+if (empty($_SESSION["admin"])) {
+    header("location: index.php");
+    exit;
+}
 include "connection.php";
-$ID=$_GET['id-product'];
+$ID=(int)$_GET['id-product'];
 $sql="DELETE FROM `products` WHERE `id-product`=$ID";
 $resultat = mysqli_query($conn,$sql);
 if ($resultat) {

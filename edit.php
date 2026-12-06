@@ -1,11 +1,16 @@
 <?php
+session_start();
+if (empty($_SESSION["admin"])) {
+    header("location: index.php");
+    exit;
+}
 include "connection.php";
-$ID=$_GET['id-product'];
+$ID=(int)$_GET['id-product'];
 
 if (isset($_POST['submit'])) {
-    $nom = isset($_POST["name"]) ? $_POST["name"] : null;
-    $price = isset($_POST["price"]) ? $_POST["price"] : null;
-    $qanti = isset($_POST["qte"]) ? $_POST["qte"] : null;
+    $nom = isset($_POST["name"]) ? mysqli_real_escape_string($conn, $_POST["name"]) : null;
+    $price = isset($_POST["price"]) ? (float)$_POST["price"] : null;
+    $qanti = isset($_POST["qte"]) ? (int)$_POST["qte"] : null;
     
       $sql ="UPDATE `products` SET `label`='$nom',`quantity`=$qanti,`price`=$price   WHERE `id-product`=$ID" ;
       $resultat = mysqli_query($conn,$sql);
